@@ -27,7 +27,7 @@ window.SITE = {
   hero: {
     badge: "Public beta 0.9 · Version 1.0 on February 2, 2027",
     title: "The touch desk\nfor BEYOND.",
-    text: "Laser Desk runs next to Pangolin BEYOND on your show laptop. Color, phaser FX and strobes for every laser, played from the screen or an iPad.",
+    text: "Laser Desk runs next to Pangolin BEYOND on your show laptop. Color, phaser FX and strobes for every laser, played on a touchscreen, a tablet or your keyboard.",
     downloadButton: "Download for Windows",
     secondButton: "Set up in 5 steps",
     smallLine: "Free · Windows 10 and 11 · Nothing to install"
@@ -49,6 +49,46 @@ window.SITE = {
     { title: "Bridge status", text: "Lights that show if BEYOND and the desk are connected." },
   ],
 
+  // ---------- Showcase: phasers, keyboard shortcuts and chasers ----------
+  // Each block gets its own picture, in this order: phasers, keys, chase.
+  showcaseTitle: "Built for busking.",
+  showcaseText: "The three things you play most in a live set, one tap or one key away.",
+  showcase: [
+    {
+      label: "Phasers",
+      title: "Color that moves across the rig",
+      text: "Pick a phaser and the color rolls from laser to laser in time with the music. Fade, Snap or Split each one to change its feel.",
+      points: [
+        "**30+** ready-made looks on Classic, Duo, Themes and Dimmer pages",
+        "Fire/Ice, Sunset, Ocean, Miami, Galaxy, Police and more",
+        "Spread it **Linear**, in **Wings**, **Blocks** or **Groups**",
+        "Phaser Editor to build and save your own",
+      ],
+    },
+    {
+      label: "Keyboard shortcuts",
+      title: "Play the desk from your keys",
+      text: "Bind any key to a color, phaser, strobe or chase on the Key Binds page. Your hands stay on the keyboard and your eyes stay on the stage.",
+      points: [
+        "**Flash:** on while you hold the key",
+        "**Toggle:** press on, press again off",
+        "**Press:** fires once",
+        "Jump between phaser pages from the keyboard",
+      ],
+    },
+    {
+      label: "Chasers",
+      title: "Zone chase in the order you tap",
+      text: "Tap your lasers in the order you want, then hold or latch the chase. It steps through them on the beat or as fast as 10 times a second.",
+      points: [
+        "Left to right, right to left, bounce or random",
+        "White, Dim or Solo white styles",
+        "Rates from 2 beats down to a 10 Hz blur",
+        "**Hold** to flash it, **Latch** to leave it running",
+      ],
+    },
+  ],
+
   // ---------- Setup ----------
   setupTitle: "Set up in five steps.",
   setupText: "About five minutes, once. After that, every show is: start BEYOND, then open Laser Desk.",
@@ -63,17 +103,17 @@ window.SITE = {
   needs: [
     "A Windows 10 or 11 PC",
     "Pangolin BEYOND, Essentials or higher",
-    "Optional: an iPad on the same Wi-Fi",
+    "Optional: a touchscreen, or a tablet on the same Wi-Fi",
     "Optional: BEYOND Ultimate, for zone names",
   ],
 
-  // ---------- iPad ----------
-  ipadTitle: "Walk the room with an iPad.",
-  ipadText: "Open the desk in Safari on any iPad on the same Wi-Fi. Big touch buttons, full screen from your Home Screen, no app to install.",
-  ipadSteps: [
-    "Set the PC's Wi-Fi to Private in Windows.",
-    "Open the address the Laser Desk window shows, like `http://192.168.1.42:8765/`.",
-    "Tap Share › Add to Home Screen, then Display › iPad.",
+  // ---------- Touchscreen ----------
+  touchTitle: "Made for touch.",
+  touchText: "Big buttons built for fingers, not a mouse. Play it on a touchscreen laptop or touch monitor, or walk the room with a tablet on the same Wi-Fi. No app to install.",
+  touchSteps: [
+    "On a touchscreen PC, just tap. Display › iPad switches to the big-button touch layout.",
+    "For a tablet, set the PC's Wi-Fi to Private in Windows, then open the address the Laser Desk window shows, like `http://192.168.1.42:8765/`.",
+    "On an iPad, tap Share › Add to Home Screen for a full-screen desk.",
   ],
 
   // ---------- Last section ----------

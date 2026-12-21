@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laser Desk</title>
-<meta name="description" content="Laser Desk is a free touch desk for Pangolin BEYOND. Color, phaser FX and strobes for live laser shows, on Windows and iPad.">
+<meta name="description" content="Laser Desk is a free touch desk for Pangolin BEYOND. Color, phaser FX, chases and strobes for live laser shows, on Windows touchscreens and tablets.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -19,8 +19,9 @@
   </a>
   <nav class="links">
     <a href="#features">Features</a>
+    <a href="#busking">Busking</a>
     <a href="#setup">Setup</a>
-    <a href="#ipad">iPad</a>
+    <a href="#touch">Touch</a>
   </nav>
   <a class="btn small" href="#" data-dl>Download</a>
 </header>
@@ -90,6 +91,14 @@
   <div class="grid" id="features-list"></div>
 </section>
 
+<section id="busking" class="band">
+  <div class="head">
+    <h2 data-t="showcaseTitle"></h2>
+    <p data-t="showcaseText"></p>
+  </div>
+  <div class="show" id="showcase-list"></div>
+</section>
+
 <section id="setup" class="band">
   <div class="head">
     <h2 data-t="setupTitle"></h2>
@@ -102,7 +111,7 @@
   </div>
 </section>
 
-<section id="ipad" class="band split">
+<section id="touch" class="band split">
   <div class="tablet" aria-hidden="true">
     <div class="screen">
       <div class="pads">
@@ -112,9 +121,9 @@
     </div>
   </div>
   <div class="copy">
-    <h2 data-t="ipadTitle"></h2>
-    <p data-t="ipadText"></p>
-    <ol class="mini" id="ipad-list"></ol>
+    <h2 data-t="touchTitle"></h2>
+    <p data-t="touchText"></p>
+    <ol class="mini" id="touch-list"></ol>
   </div>
 </section>
 
@@ -153,10 +162,20 @@
 
   document.getElementById('features-list').innerHTML = (S.features || []).map((f, i) =>
     `<article class="card${i ? '' : ' big'}">${i ? '' : beams}<h3>${fmt(f.title)}</h3><p>${fmt(f.text)}</p></article>`).join('');
+  // Pictures for the showcase blocks, in order: phasers, keys, chase
+  const laserRow = cls => `<div class="rig ${cls}">${Array.from({length: 8}, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`;
+  const keyCap = (k, m) => `<span class="key ${m}"><b>${k}</b></span>`;
+  const pics = [
+    laserRow('phase'),
+    `<div class="keys">${[['Q','flash'],['W','flash'],['E','toggle'],['R','press'],['A','toggle'],['S','flash'],['D','press'],['F2','toggle'],['Space','flash wide']].map(([k, m]) => keyCap(k, m)).join('')}</div>`,
+    laserRow('chase'),
+  ];
+  document.getElementById('showcase-list').innerHTML = (S.showcase || []).map((s, i) =>
+    `<article class="panel"><div class="pic" aria-hidden="true">${pics[i] || ''}</div><div class="txt"><p class="mono kicker">${fmt(s.label)}</p><h3>${fmt(s.title)}</h3><p>${fmt(s.text)}</p><ul>${(s.points || []).map(p => `<li>${fmt(p)}</li>`).join('')}</ul></div></article>`).join('');
   document.getElementById('steps-list').innerHTML = (S.steps || []).map((s, i) =>
     `<li><span class="mono n">${i + 1}</span><div><h3>${fmt(s.title)}</h3><p>${fmt(s.text)}</p></div></li>`).join('');
   document.getElementById('needs-list').innerHTML = (S.needs || []).map(t => `<li>${fmt(t)}</li>`).join('');
-  document.getElementById('ipad-list').innerHTML = (S.ipadSteps || []).map(t => `<li>${fmt(t)}</li>`).join('');
+  document.getElementById('touch-list').innerHTML = (S.touchSteps || []).map(t => `<li>${fmt(t)}</li>`).join('');
 }
 </script>
 
