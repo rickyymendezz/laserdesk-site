@@ -211,6 +211,27 @@
   document.getElementById('needs-list').innerHTML = (S.needs || []).map(t => `<li>${fmt(t)}</li>`).join('');
   document.getElementById('touch-list').innerHTML = (S.touchSteps || []).map(t => `<li>${fmt(t)}</li>`).join('');
 
+  // Crystal float: a few slow waves layered on top of each other, so it drifts like
+  // something weightless in air and never repeats the same path
+  {
+    const cr = document.querySelector('.crystal'), sh = document.querySelector('.optic-shadow');
+    const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (cr && !calm) {
+      const t0 = performance.now(), w = Math.sin;
+      const frame = now => {
+        const t = (now - t0) / 1000;
+        const y = 9 * w(t * 0.52) + 3.5 * w(t * 1.17 + 1.3) + 1.2 * w(t * 2.3 + 0.4);
+        const x = 4 * w(t * 0.33 + 2) + 1.6 * w(t * 0.87 + 0.5);
+        const r = 2.4 * w(t * 0.41 + 0.7) + 0.9 * w(t * 1.03 + 2.1);
+        const ry = 7 * w(t * 0.29 + 1.1), rx = 3 * w(t * 0.47 + 0.2);
+        cr.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotate(${r.toFixed(2)}deg)`;
+        if (sh) { const k = (y + 14) / 28; sh.style.transform = `translateX(${(x * 0.6).toFixed(2)}px) scale(${(0.72 + 0.32 * k).toFixed(3)})`; sh.style.opacity = (0.4 + 0.5 * k).toFixed(3); }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+  }
+
   // Mouse light and gentle tilt on cards (only with a mouse, never on touch screens)
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
