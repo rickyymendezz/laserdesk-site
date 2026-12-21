@@ -28,3 +28,10 @@ In `style.css`, change the hex codes in the block at the top. `#000000` is black
 ## Try changes before they go live
 
 Clone this repo with GitHub Desktop, double-click `index.html` to open it in your browser, edit in Notepad, and press F5 to see the change. Push when you're happy.
+
+## Logo files
+
+- `logo.svg`: the Laser Desk mark (projector and beams), white.
+- `favicon.svg`: the browser tab icon.
+
+The logo in the top bar and footer is drawn inside `index.html`.
