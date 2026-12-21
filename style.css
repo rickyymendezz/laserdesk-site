@@ -93,9 +93,6 @@ p{margin:0}
 .stage{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:end}
 .eclipse{position:absolute;inset:14%;border-radius:50%;background:var(--bg);
   box-shadow:0 0 0 1px var(--glow),0 0 30px 6px var(--glow),0 0 120px 40px rgba(255,255,255,.18),0 0 260px 90px rgba(255,255,255,.06)}
-.optic{position:absolute;width:32%;top:-2%;right:3%;aspect-ratio:1}
-.crystal{display:block;width:100%;height:auto;transform-origin:50% 60%;will-change:transform}
-.optic-shadow{position:absolute;left:28%;right:28%;bottom:-10%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.3),rgba(255,255,255,0));will-change:transform,opacity}
 
 .desk{position:absolute;left:0;bottom:6%;width:78%;padding:18px;border-radius:22px;background:rgba(20,20,24,.55);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--edge);
@@ -205,7 +202,7 @@ p{margin:0}
   .card.big{grid-column:auto;grid-row:auto;min-height:300px}
   .desk{width:92%}
 }
-@media(prefers-reduced-motion:reduce){.crystal,.optic-shadow,.phase i,.chase i::after{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.phase i,.chase i::after{animation:none}html{scroll-behavior:auto}}
 
 /* ---------- Control picks: the same controls as the app (from Uiverse.io, MIT License; see THIRD-PARTY-NOTICES.txt) ---------- */
 
