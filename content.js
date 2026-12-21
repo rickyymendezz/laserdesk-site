@@ -22,6 +22,7 @@ window.SITE = {
   // Where every Download button goes
   downloadLink: "https://github.com/rickyymendezz/LaserDesk/releases",
   githubLink: "https://github.com/rickyymendezz/LaserDesk",
+  instagramLink: "https://www.instagram.com/laser.desk/",
 
   // ---------- Top of the page ----------
   hero: {
