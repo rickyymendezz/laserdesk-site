@@ -125,5 +125,6 @@ window.SITE = {
   // ---------- Bottom of the page ----------
   legal: "Laser Desk is an independent project. It is not made by, affiliated with or endorsed by Pangolin Laser Systems. Pangolin and BEYOND are trademarks of Pangolin Laser Systems, Inc.",
   copyright: "© 2026 Laser Desk",
+  creditsLink: "Credits",
 
 };

@@ -23,6 +23,7 @@
     <a href="#busking">Busking</a>
     <a href="#setup">Setup</a>
     <a href="#touch">Touch</a>
+    <span class="glider" aria-hidden="true"></span>
   </nav>
   <a class="social" href="#" data-ig target="_blank" rel="noopener" aria-label="Laser Desk on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
   <a class="btn small" href="#" data-dl>Download</a>
@@ -96,18 +97,19 @@
     <div class="desk">
       <div class="desk-top">
         <span class="mono">LASER DESK</span>
-        <span class="live mono"><i></i>BRIDGE LIVE</span>
+        <span class="live mono" id="desk-live"><i></i><span>BRIDGE LIVE</span></span>
       </div>
       <div class="swatches">
         <b style="--c:#ff2a2a"></b><b style="--c:#ff8a00"></b><b style="--c:#ffe100"></b><b style="--c:#18ff4a"></b>
-        <b style="--c:#00e5ff"></b><b style="--c:#2a5bff"></b><b style="--c:#c22bff"></b><b style="--c:#ffffff"></b>
+        <b class="on" style="--c:#00e5ff"></b><b style="--c:#2a5bff"></b><b style="--c:#c22bff"></b><b class="w" style="--c:#ffffff"></b>
       </div>
       <div class="chips mono"><span class="on">FIRE/ICE</span><span>SUNSET</span><span>POLICE</span><span>WAVE</span></div>
       <div class="desk-row">
-        <span class="fader"><i style="width:72%"></i></span>
+        <span class="fader"><i style="width:72%"></i><em class="mono">BRT</em></span>
+        <ul class="beat"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ul>
         <span class="mono bpm">128 BPM</span>
       </div>
-      <div class="desk-row btns mono"><span>STROBE</span><span>CHASE</span><span class="panic">PANIC</span></div>
+      <div class="desk-row btns mono"><span class="key">STROBE</span><span class="key on">CHASE</span><span class="panic nb"><b>PANIC</b><i class="nb-top"></i><i class="nb-left"></i><i class="nb-bottom"></i><i class="nb-right"></i></span></div>
     </div>
   </div>
 </section>
@@ -145,8 +147,15 @@
     <div class="screen">
       <div class="pads">
         <b style="--c:#ff2a2a"></b><b style="--c:#ffe100"></b><b style="--c:#18ff4a"></b><b style="--c:#00e5ff"></b>
-        <b style="--c:#2a5bff"></b><b style="--c:#c22bff"></b><b style="--c:#ffffff"></b><b class="p"></b>
+        <b style="--c:#2a5bff"></b><b class="on" style="--c:#c22bff"></b><b class="w" style="--c:#ffffff"></b><b class="p nb"><em class="mono">PANIC</em><i class="nb-top"></i><i class="nb-left"></i><i class="nb-bottom"></i><i class="nb-right"></i></b>
       </div>
+      <div class="ctrls mono">
+        <span class="latch on">LATCH</span>
+        <span class="link on"></span>
+        <span class="mswitch on"></span>
+        <span class="stepper"><i>−</i><b>3</b><i>+</i></span>
+      </div>
+      <span class="speed"><i style="width:58%"></i></span>
     </div>
   </div>
   <div class="copy">
@@ -171,7 +180,7 @@
     <span class="wm"><b>LASER</b> DESK</span>
   </div>
   <p class="legal" data-t="legal"></p>
-  <p class="mono small-meta"><span data-t="copyright"></span> · <a href="#" data-ig target="_blank" rel="noopener" class="ig-inline"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Instagram</a> · <a href="#" data-gh>GitHub</a> · <a href="#" data-dl>Releases</a></p>
+  <p class="mono small-meta"><span data-t="copyright"></span> · <a href="THIRD-PARTY-NOTICES.txt" data-t="creditsLink"></a> · <a href="#" data-ig target="_blank" rel="noopener" class="ig-inline"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>Instagram</a> · <a href="#" data-gh>GitHub</a> · <a href="#" data-dl>Releases</a></p>
 </footer>
 
 <!-- The words come from content.js. The script below just puts them on the page. -->
@@ -230,6 +239,34 @@
       };
       requestAnimationFrame(frame);
     }
+  }
+
+  // Control picks: PANIC fills red the moment it's touched (hover does it with a mouse)
+  document.querySelectorAll('.nb').forEach(b => b.addEventListener('pointerdown', () => {
+    b.classList.add('hit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('hit'), 1100);
+  }));
+  // The desk's status light: the silver ring spins while it looks for BEYOND, then the bridge goes live
+  {
+    const live = document.getElementById('desk-live'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (live && !calm) {
+      const txt = live.querySelector('span'), look = () => { live.classList.add('looking'); txt.textContent = 'LOOKING FOR BEYOND'; setTimeout(found, 2800); };
+      const found = () => { live.classList.remove('looking'); txt.textContent = 'BRIDGE LIVE'; setTimeout(look, 11000); };
+      look();
+    }
+  }
+  // Page menu: a glowing silver line springs to the section you're reading
+  {
+    const links = [...document.querySelectorAll('.links a')], gl = document.querySelector('.links .glider');
+    const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+    const place = () => {
+      let cur = -1; const y = window.scrollY + window.innerHeight * 0.35;
+      secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+      links.forEach((a, i) => a.classList.toggle('on', i === cur));
+      if (!gl) return;
+      if (cur < 0 || !links[cur].offsetWidth) { gl.classList.remove('show'); return; }
+      const a = links[cur]; gl.classList.add('show'); gl.style.width = a.offsetWidth + 'px'; gl.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    };
+    addEventListener('scroll', place, { passive: true }); addEventListener('resize', place); place();
   }
 
   // Mouse light and gentle tilt on cards (only with a mouse, never on touch screens)

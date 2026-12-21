@@ -206,3 +206,96 @@ p{margin:0}
   .desk{width:92%}
 }
 @media(prefers-reduced-motion:reduce){.crystal,.optic-shadow,.phase i,.chase i::after{animation:none}html{scroll-behavior:auto}}
+
+/* ---------- Control picks: the same controls as the app (from Uiverse.io, MIT License; see THIRD-PARTY-NOTICES.txt) ---------- */
+
+/* page menu: glowing silver line (june7011 / Smit Prajapati) */
+.links{position:relative;padding-bottom:6px}
+.links a{transition:color .3s}
+.links a.on{color:transparent;background:linear-gradient(180deg,#fbfbfc 0%,#c9ccd2 38%,#8e939b 52%,#d6d9de 78%,#f2f3f5 100%);-webkit-background-clip:text;background-clip:text}
+.links .glider{position:absolute;left:0;bottom:-15px;height:1px;width:40px;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,#8e939b 20%,#fff 50%,#8e939b 80%,transparent 100%);
+  transition:transform .5s cubic-bezier(.37,1.95,.66,.56),width .3s,opacity .3s}
+.links .glider.show{opacity:1}
+.links .glider::before{content:"";position:absolute;left:20%;right:20%;top:50%;height:6px;transform:translateY(-50%);background:#d6d9de;filter:blur(8px);opacity:.8}
+
+/* color pads: pushable keys (adamgiebl) */
+.swatches b,.pads b{position:relative;border-radius:10px;transform:translateY(-2px);opacity:.62;transition:transform .6s cubic-bezier(.3,.7,.4,1),opacity .2s;
+  background:var(--c);box-shadow:inset 3px 3px 6px color-mix(in srgb,var(--c) 55%,#000),inset -3px -3px 6px color-mix(in srgb,var(--c) 45%,#fff),0 3px 0 color-mix(in srgb,var(--c) 32%,#000),0 5px 6px rgba(0,0,0,.5)}
+.swatches b.on,.pads b.on{opacity:1;box-shadow:inset 3px 3px 6px color-mix(in srgb,var(--c) 55%,#000),inset -3px -3px 6px color-mix(in srgb,var(--c) 45%,#fff),0 3px 0 color-mix(in srgb,var(--c) 32%,#000),0 0 22px -2px var(--c)}
+.swatches b.w,.pads b.w{background:#f4f4f6;box-shadow:inset 3px 3px 6px #b9b9be,inset -3px -3px 6px #fff,0 3px 0 #77787d,0 5px 6px rgba(0,0,0,.5)}
+@media(hover:hover){.swatches b:hover,.pads b:not(.p):hover{transform:translateY(-4px);opacity:1;transition:transform .25s cubic-bezier(.3,.7,.4,1.5)}}
+.swatches b:active,.pads b:not(.p):active{transform:translateY(1px);transition:transform 34ms}
+
+/* rate picker (Yaya12085): the picked option turns white */
+.chips{gap:2px;padding:3px;border-radius:9px;background:#18181c;box-shadow:0 0 0 1px rgba(255,255,255,.08),inset 0 1px 3px rgba(0,0,0,.6);justify-self:start}
+.chips span{border:0;background:transparent;color:#8d8d96;border-radius:6px;transition:all .15s}
+.chips .on{color:#050506;background:#e9e9ee;box-shadow:0 0 14px -4px #fff}
+
+/* master fader (seyed-mohsen-mousavi): filled in white */
+.fader{position:relative;height:26px;border-radius:8px;background:#2a2a2e;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);display:flex;align-items:center}
+.fader i{position:absolute;left:0;top:0;bottom:0;height:auto;background:#f2f2f4}
+.fader em{position:relative;font-style:normal;font-size:10px;letter-spacing:.14em;padding-left:10px;color:#fff;mix-blend-mode:difference}
+
+/* beat meter (JkHuger) */
+.beat{display:flex;align-items:center;justify-content:center;height:26px;margin:0;padding:0 8px;border:1px solid rgba(255,255,255,.6);border-radius:50px;background:#000;box-shadow:0 0 14px -6px #fff;transition:background .2s}
+.beat li{list-style:none;width:2px;height:16px;margin:0 2px;border-radius:4px;background:#fff;animation:bw1 .3s infinite alternate;transition:background .2s}
+.beat li:nth-child(2){animation-name:bw2;animation-delay:.2s}
+.beat li:nth-child(3){animation-name:bw3;animation-delay:.23s;animation-duration:.4s}
+.beat li:nth-child(4){animation-name:bw4;animation-delay:.1s}
+.beat li:nth-child(5){animation-delay:.5s}
+.beat li:nth-child(6){animation-name:bw2;animation-duration:.5s}
+.beat li:nth-child(8){animation-name:bw4;animation-delay:.4s;animation-duration:.25s}
+.beat li:nth-child(9){animation-name:bw3;animation-delay:.15s}
+.beat:hover{background:#fff}.beat:hover li{background:#000}
+@keyframes bw1{from{transform:scaleY(1)}to{transform:scaleY(.5)}}
+@keyframes bw2{from{transform:scaleY(.3)}to{transform:scaleY(.6)}}
+@keyframes bw3{from{transform:scaleY(.6)}to{transform:scaleY(.8)}}
+@keyframes bw4{from{transform:scaleY(.2)}to{transform:scaleY(.5)}}
+
+/* console buttons (Afacanc38) */
+.btns .key{border:0;border-radius:6px;padding:8px 9px;background:#2a2a2e;color:#e9e9ee;transition:50ms ease-out;
+  box-shadow:0 1px 0 0 rgba(255,255,255,.12) inset,0 0 0 1px rgba(0,0,0,.8),0 -1px 0 0 rgba(0,0,0,.7) inset,0 2px 3px 1px rgba(0,0,0,.6)}
+.btns .key:active,.btns .key.on{background:#121214;color:#fff;text-shadow:0 0 10px rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.8) inset,0 1px 0 0 rgba(255,255,255,.06),0 1px 3px 1px rgba(0,0,0,.6) inset}
+
+/* PANIC (Baimyrzaev, MIT License, Copyright (c) Baimyrzaev): red runs round the edges and fills it */
+.nb{position:relative;overflow:hidden;border:0!important;border-radius:4px;background:#000!important;color:gray;cursor:pointer;display:grid;place-items:center;transition:500ms}
+.nb b,.nb em{position:relative;z-index:1;font-weight:500;font-style:normal;letter-spacing:.14em;color:gray;transition:500ms;transition-delay:500ms}
+.nb::before{content:"";position:absolute;width:0;height:0;left:50%;top:50%;transition:500ms;transition-delay:500ms;background:red;box-shadow:0 0 10px red,0 0 30px red,0 0 50px red}
+.nb i{position:absolute;background:red;box-shadow:0 0 15px red,0 0 30px red;transition:500ms}
+.nb .nb-top{width:12px;height:2px;top:0;left:0}.nb .nb-bottom{width:12px;height:2px;bottom:0;right:0}
+.nb .nb-left{width:2px;height:12px;top:0;left:0}.nb .nb-right{width:2px;height:12px;bottom:0;right:0}
+@media(hover:hover){.nb:hover b,.nb:hover em{color:#000}.nb:hover::before{width:100%;height:100%;top:0;left:0}
+  .nb:hover .nb-top,.nb:hover .nb-bottom{width:100%}.nb:hover .nb-left,.nb:hover .nb-right{height:100%}}
+.nb.hit b,.nb.hit em{color:#000;transition-delay:0ms}
+.nb.hit::before{width:100%;height:100%;top:0;left:0;transition-delay:0ms;transition-duration:150ms}
+.nb.hit .nb-top,.nb.hit .nb-bottom{width:100%;transition-duration:150ms}.nb.hit .nb-left,.nb.hit .nb-right{height:100%;transition-duration:150ms}
+.pads .p{transform:none;opacity:1;box-shadow:none}
+.pads .p em{font-size:clamp(8px,1.2vw,12px)}
+
+/* connecting light (aadium): silver ring while it looks for BEYOND */
+.live.looking i{width:11px;height:11px;background:transparent;animation:ring 1s linear infinite;
+  box-shadow:0 1px 3px #fff,0 -1px 3px #8e939b,1px 0 3px #d6d9de,-1px 0 3px #d6d9de,inset 0 1px 3px #8e939b,inset 0 -1px 3px #fff,inset 1px 0 3px #d6d9de,inset -1px 0 3px #d6d9de}
+@keyframes ring{to{transform:rotate(360deg)}}
+
+/* tablet controls: round LATCH (Yaya12085), link switch (adamgiebl), metal switch (vinodjangid07), stepper (Cybercom682), speed slider (Galahhad) */
+.screen{grid-template-rows:1fr auto auto;gap:5%}
+.ctrls{display:flex;align-items:center;justify-content:space-between;gap:4%;font-size:clamp(7px,1vw,10px);letter-spacing:.06em}
+.ctrls .latch{display:grid;place-items:center;width:clamp(34px,4.4vw,52px);aspect-ratio:1;border-radius:50%;border:3px solid #090909;color:#a5a5a5;
+  background-image:linear-gradient(145deg,#171717,#444245);box-shadow:inset 2px 2px 0 #7d7c7e,inset -2px -2px 0 #1c1c1c,0 0 0 3px #3a3a3a}
+.ctrls .latch.on{color:#fff;text-shadow:0 0 10px #fff;border-color:rgba(255,255,255,.4);box-shadow:inset -2px -2px 0 #5e5e5e,inset 2px 2px 0 #1c1c1c,0 0 0 3px #3a3a3a,0 0 16px #ffffff55;animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{border-color:rgba(255,255,255,.12);box-shadow:inset -2px -2px 0 #5e5e5e,inset 2px 2px 0 #1c1c1c,0 0 0 3px #3a3a3a,0 0 6px #ffffff22}}
+.ctrls .link{position:relative;width:clamp(20px,2.4vw,28px);aspect-ratio:1;border-radius:8px;background:#ffffff1a;box-shadow:rgba(0,0,0,.62) 0 0 5px inset,rgba(224,224,224,.25) 0 1px 0}
+.ctrls .link::after{content:"";position:absolute;inset:20%;border-radius:4px;background:#6a6a72;box-shadow:rgba(0,0,0,.3) 0 4px 4px}
+.ctrls .link.on{background:#e9e9ee;box-shadow:rgba(0,0,0,.4) 0 0 5px inset,0 0 16px -4px #fff}.ctrls .link.on::after{background:#fff}
+.ctrls .mswitch{position:relative;width:clamp(36px,4.4vw,52px);aspect-ratio:2/1;border-radius:99px;background:#26262b;box-shadow:inset 0 2px 5px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08)}
+.ctrls .mswitch::after{content:"";position:absolute;top:0;left:0;height:100%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#686868,#fff,#686868,#fff,#686868);box-shadow:3px 1px 5px rgba(0,0,0,.5);transition:.3s}
+.ctrls .mswitch.on{background:#d9d9e0;box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 0 14px -3px #fff}.ctrls .mswitch.on::after{transform:translateX(100%)}
+.ctrls .stepper{display:flex;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.ctrls .stepper i,.ctrls .stepper b{display:grid;place-items:center;font-style:normal;padding:.5em .9em;font-size:1.4em}
+.ctrls .stepper i{background:#2a2a2e;color:#fff}.ctrls .stepper b{background:#0b0b0d;font-weight:400;min-width:2.4em}
+.speed{display:block;height:5px;border-radius:99px;background:#3a3a40;overflow:hidden;transition:height .1s}
+.speed i{display:block;height:100%;background:#fff}
+.tablet:hover .speed{height:9px}
+
+@media(prefers-reduced-motion:reduce){.beat li,.live.looking i,.ctrls .latch.on{animation:none}.links .glider{transition:none}}
