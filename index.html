@@ -185,9 +185,9 @@
   const beams = '<div class="beams" aria-hidden="true"><i style="--c:#ff2a2a;--r:-18deg"></i><i style="--c:#18ff4a;--r:-6deg"></i><i style="--c:#00e5ff;--r:6deg"></i><i style="--c:#c22bff;--r:18deg"></i></div>';
 
   // Stop the crystal's shine and sparkle for people who turn off motion
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const setMotion = () => document.querySelectorAll('svg.crystal').forEach(s => still.matches ? (s.pauseAnimations(), s.setCurrentTime(1.5)) : s.unpauseAnimations());
-  setMotion(); still.addEventListener('change', setMotion);
+  const still = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const setMotion = () => document.querySelectorAll('svg.crystal').forEach(s => { if (!s.pauseAnimations) return; if (still && still.matches) { s.pauseAnimations(); s.setCurrentTime(1.5); } else s.unpauseAnimations(); });
+  try { setMotion(); if (still) still.addEventListener('change', setMotion); } catch (e) {}
   if (S.pageTitle) document.title = S.pageTitle;
   document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = fmt(get(el.dataset.t)); });
   document.querySelectorAll('[data-dl]').forEach(a => { a.href = S.downloadLink || '#'; });
