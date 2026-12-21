@@ -245,6 +245,51 @@
   document.querySelectorAll('.nb').forEach(b => b.addEventListener('pointerdown', () => {
     b.classList.add('hit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('hit'), 1100);
   }));
+  // Make the pictured controls work like the real desk when you press them
+  {
+    const on = (el, v) => el.classList.toggle('on', v);
+    // color pads and rate picker: one pick per group
+    document.querySelectorAll('.swatches, .pads, .chips').forEach(g => g.addEventListener('click', e => {
+      const t = e.target.closest('b:not(.p), span'); if (!t || t.parentElement !== g) return;
+      g.querySelectorAll(':scope > .on').forEach(x => on(x, false)); on(t, true);
+    }));
+    // STROBE flashes while held; CHASE, LATCH, link and metal switches flip on and off
+    document.querySelectorAll('.btns .key').forEach(k => {
+      if (k.textContent.trim() === 'STROBE') {
+        const down = e => { e.preventDefault(); k.classList.add('on', 'flash'); k.setPointerCapture && k.setPointerCapture(e.pointerId); };
+        const up = () => k.classList.remove('on', 'flash');
+        k.addEventListener('pointerdown', down); k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up); k.addEventListener('lostpointercapture', up);
+      } else k.addEventListener('click', () => on(k, !k.classList.contains('on')));
+    });
+    document.querySelectorAll('.ctrls .latch, .ctrls .link, .ctrls .mswitch').forEach(x => x.addEventListener('click', () => on(x, !x.classList.contains('on'))));
+    // number stepper
+    document.querySelectorAll('.ctrls .stepper').forEach(st => {
+      const n = st.querySelector('b'), [minus, plus] = st.querySelectorAll('i');
+      const add = d => { n.textContent = Math.min(99, Math.max(1, (+n.textContent || 1) + d)); };
+      minus.addEventListener('click', () => add(-1)); plus.addEventListener('click', () => add(1));
+    });
+    // BRT fader and speed slider: drag (or tap) anywhere along them
+    document.querySelectorAll('.desk .fader, .speed').forEach(f => {
+      const fill = f.querySelector('i'), lbl = f.querySelector('em');
+      const set = e => { const r = f.getBoundingClientRect(), v = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        fill.style.width = (v * 100).toFixed(1) + '%'; if (lbl) lbl.textContent = 'BRT ' + Math.round(v * 100) + '%'; };
+      f.addEventListener('pointerdown', e => { e.preventDefault(); f.classList.add('drag'); f.setPointerCapture && f.setPointerCapture(e.pointerId); set(e); });
+      f.addEventListener('pointermove', e => { if (f.classList.contains('drag')) set(e); });
+      const end = () => f.classList.remove('drag');
+      f.addEventListener('pointerup', end); f.addEventListener('pointercancel', end);
+    });
+    // beat meter: tap it in time to set the BPM, and the bars follow
+    {
+      const bm = document.querySelector('.beat'), bpmEl = document.querySelector('.desk .bpm');
+      const base = [.3, .3, .4, .3, .3, .5, .3, .25, .3]; let taps = [];
+      const speed = bpm => bm.querySelectorAll('li').forEach((li, i) => { li.style.animationDuration = (base[i] * 128 / bpm).toFixed(3) + 's'; });
+      if (bm && bpmEl) bm.addEventListener('click', () => {
+        const t = performance.now(); taps = taps.filter(x => t - x < 2500); taps.push(t);
+        bm.classList.add('tap'); setTimeout(() => bm.classList.remove('tap'), 120);
+        if (taps.length > 1) { const bpm = Math.round(60000 * (taps.length - 1) / (t - taps[0])); if (bpm >= 40 && bpm <= 240) { bpmEl.textContent = bpm + ' BPM'; speed(bpm); } }
+      });
+    }
+  }
   // The desk's status light: the silver ring spins while it looks for BEYOND, then the bridge goes live
   {
     const live = document.getElementById('desk-live'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
