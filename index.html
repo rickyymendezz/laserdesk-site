@@ -210,6 +210,30 @@
     `<li><span class="mono n">${i + 1}</span><div><h3>${fmt(s.title)}</h3><p>${fmt(s.text)}</p></div></li>`).join('');
   document.getElementById('needs-list').innerHTML = (S.needs || []).map(t => `<li>${fmt(t)}</li>`).join('');
   document.getElementById('touch-list').innerHTML = (S.touchSteps || []).map(t => `<li>${fmt(t)}</li>`).join('');
+
+  // Mouse light and gentle tilt on cards (only with a mouse, never on touch screens)
+  if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const maxTilt = calm ? 0 : parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hover-tilt')) || 0;
+    document.querySelectorAll('.card, .panel, .steps li, .tablet, .needs, .desk').forEach(el => {
+      el.classList.add('glow');
+      const st = { x: 0, y: 0, tx: 0, ty: 0, run: false };
+      const tilts = maxTilt && !el.classList.contains('desk');
+      const step = () => {
+        st.x += (st.tx - st.x) * 0.12; st.y += (st.ty - st.y) * 0.12;   // soft spring toward the target
+        el.style.setProperty('--rx', st.y.toFixed(2) + 'deg'); el.style.setProperty('--ry', st.x.toFixed(2) + 'deg');
+        if (Math.abs(st.tx - st.x) > 0.01 || Math.abs(st.ty - st.y) > 0.01) requestAnimationFrame(step); else st.run = false;
+      };
+      const kick = () => { if (tilts && !st.run) { st.run = true; requestAnimationFrame(step); } };
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        st.tx = (px - 0.5) * 2 * maxTilt; st.ty = -(py - 0.5) * 2 * maxTilt; kick();
+      });
+      el.addEventListener('pointerenter', () => el.classList.add('lit'));
+      el.addEventListener('pointerleave', () => { el.classList.remove('lit'); st.tx = 0; st.ty = 0; kick(); });
+    });
+  }
 }
 </script>
 
