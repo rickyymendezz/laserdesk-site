@@ -47,23 +47,32 @@
 
   <div class="stage" aria-hidden="true">
     <div class="eclipse"></div>
-    <svg class="star" viewBox="0 0 200 200">
+    <svg class="star crystal" viewBox="0 0 200 200">
       <defs>
-        <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff"/>
-          <stop offset=".35" stop-color="#6d6d74"/>
-          <stop offset=".55" stop-color="#16161a"/>
-          <stop offset=".75" stop-color="#b9b9c2"/>
-          <stop offset="1" stop-color="#2a2a30"/>
-        </linearGradient>
-        <linearGradient id="rim" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
-          <stop offset=".5" stop-color="#fff" stop-opacity=".05"/>
-          <stop offset="1" stop-color="#fff" stop-opacity=".6"/>
-        </linearGradient>
+        <linearGradient id="cxL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".45" stop-color="#6d6d76" stop-opacity=".35"/><stop offset="1" stop-color="#0c0c10" stop-opacity=".85"/></linearGradient>
+        <linearGradient id="cxR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".4" stop-color="#c9c9d2" stop-opacity=".35"/><stop offset="1" stop-color="#2a2a31" stop-opacity=".7"/></linearGradient>
+        <linearGradient id="cxT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#9a9aa6" stop-opacity=".3"/></linearGradient>
+        <linearGradient id="cxB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a42" stop-opacity=".6"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/></linearGradient>
+        <radialGradient id="cxGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       </defs>
-      <path d="M100 6 C107 70 130 93 194 100 C130 107 107 130 100 194 C93 130 70 107 6 100 C70 93 93 70 100 6Z" fill="url(#chrome)" stroke="url(#rim)" stroke-width="1.6"/>
-      <path d="M100 30 C104 78 118 92 166 100 C118 104 104 110 100 118 Z" fill="#fff" opacity=".18"/>
+      <g transform="rotate(-22 100 100)">
+        <ellipse cx="100" cy="100" rx="34" ry="62" fill="url(#cxGlow)"/>
+        <path d="M100 8 L64 56 L90 68Z" fill="url(#cxT)"/>
+        <path d="M100 8 L90 68 L136 56Z" fill="url(#cxT)" opacity=".7"/>
+        <path d="M64 56 L90 68 L90 150 L64 140Z" fill="url(#cxL)"/>
+        <path d="M90 68 L136 56 L136 140 L90 150Z" fill="url(#cxR)"/>
+        <path d="M64 140 L90 150 L100 192Z" fill="url(#cxB)"/>
+        <path d="M90 150 L136 140 L100 192Z" fill="url(#cxB)" opacity=".75"/>
+        <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="1.2" stroke-opacity=".9">
+          <path d="M100 8 L136 56 L136 140 L100 192 L64 140 L64 56Z"/>
+          <path d="M64 56 L90 68 L136 56 M90 68 L90 150 M64 140 L90 150 L136 140 M100 8 L90 68 M90 150 L100 192" stroke-opacity=".55"/>
+        </g>
+        <path d="M128 64 L128 128" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+        <path d="M72 66 L72 92" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>
+        <path d="M70 112 L132 84" stroke="#fff" stroke-width=".9" opacity=".35"/>
+      </g>
+      <circle cx="146" cy="44" r="2.2" fill="#fff"/>
+      <path d="M146 34 L146 54 M136 44 L156 44" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".8"/>
     </svg>
 
     <div class="desk">

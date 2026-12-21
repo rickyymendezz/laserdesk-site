@@ -82,7 +82,7 @@ p{margin:0}
 .stage{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:end}
 .eclipse{position:absolute;inset:14%;border-radius:50%;background:var(--bg);
   box-shadow:0 0 0 1px var(--glow),0 0 30px 6px var(--glow),0 0 120px 40px rgba(255,255,255,.18),0 0 260px 90px rgba(255,255,255,.06)}
-.star{position:absolute;width:30%;top:2%;right:4%;filter:drop-shadow(0 0 18px rgba(255,255,255,.35));animation:float 7s ease-in-out infinite}
+.star{position:absolute;width:30%;top:0;right:4%;filter:drop-shadow(0 0 18px rgba(255,255,255,.35));animation:float 7s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-12px) rotate(6deg)}}
 
 .desk{position:absolute;left:0;bottom:6%;width:78%;padding:18px;border-radius:22px;background:rgba(20,20,24,.55);
