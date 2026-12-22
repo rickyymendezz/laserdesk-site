@@ -31,7 +31,7 @@ Clone this repo with GitHub Desktop, double-click `index.html` to open it in you
 
 ## Logo files
 
-- `logo.svg`: the Laser Desk mark (projector and beams), white.
+- `logo.svg`: the Laser Desk mark (a glowing eclipse), white. Made for dark backgrounds.
 - `favicon.svg`: the browser tab icon.
 
 The logo in the top bar and footer is drawn inside `index.html`.
